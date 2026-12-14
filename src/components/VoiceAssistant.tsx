@@ -27,11 +27,6 @@ export function VoiceAssistant({ className }: VoiceAssistantProps) {
   const { toast } = useToast();
   const isAuthenticated = useUserStore((state) => state.isAuthenticated);
 
-  // Don't render if not authenticated
-  if (!isAuthenticated) {
-    return null;
-  }
-
   const handleVoiceQuery = async (query: string) => {
     if (!query.trim()) return;
 
@@ -252,6 +247,12 @@ export function VoiceAssistant({ className }: VoiceAssistantProps) {
       ))}
     </div>
   );
+
+  // Early return must come after ALL hooks (useEffect above) so hook order stays stable
+  // when isAuthenticated flips on sign-in.
+  if (!isAuthenticated) {
+    return null;
+  }
 
   return (
     <>
